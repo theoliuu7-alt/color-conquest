@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>色彩征服 - Color Conquest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="header">
+      <div class="header-top">
+        <h1 class="title">🌏 色彩征服</h1>
+        <span class="day-badge" id="dayBadge">#今日挑战</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat" id="moveStat">
+          <span class="stat-icon">👆</span>
+          <span class="stat-value"><span id="moveCount">0</span>/<span id="maxMoves">25</span></span>
+        </div>
+        <div class="stat" id="provinceStat">
+          <span class="stat-icon">🏆</span>
+          <span class="stat-value"><span id="conqueredCount">0</span>/<span id="totalProvinces">21</span> 省</span>
+        </div>
+        <div class="stat" id="starStat">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-value" id="starDisplay">-</span>
+        </div>
+      </div>
+      <!-- 省份征服进度条 -->
+      <div class="province-bar">
+        <div class="province-bar-fill" id="provinceBar"></div>
+      </div>
+    </header>
+
+    <!-- 游戏网格 -->
+    <div class="grid-wrapper">
+      <div class="grid" id="gameGrid"></div>
+      <!-- 征服提示浮层 -->
+      <div class="conquest-toast" id="conquestToast"></div>
+    </div>
+
+    <!-- 颜色选择器 -->
+    <div class="color-picker" id="colorPicker"></div>
+
+    <!-- 操作按钮 -->
+    <div class="actions">
+      <button class="btn btn-secondary" id="undoBtn" disabled>
+        <span>↩</span> 撤销
+      </button>
+      <button class="btn btn-secondary" id="hintBtn">
+        <span>💡</span> 提示
+      </button>
+      <button class="btn btn-secondary" id="practiceBtn">
+        <span>🎮</span> 练习模式
+      </button>
+      <button class="btn btn-primary" id="shareBtn" style="display:none">
+        <span>📤</span> 分享战绩
+      </button>
+    </div>
+
+    <!-- 历史记录 -->
+    <div class="history-section">
+      <div class="history-header" id="historyToggle">
+        <span>📅 最近战绩</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="history-list" id="historyList" style="display:none"></div>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 <strong>色彩征服</strong> · Created by Theo Liu</p>
+      <p>All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- 胜利弹窗 -->
+  <div class="modal-overlay" id="winModal" style="display:none">
+    <div class="modal">
+      <div class="modal-icon">🎉</div>
+      <h2 class="modal-title">征服全国！</h2>
+      <div class="modal-stars" id="winStars"></div>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <span class="label">使用步数</span>
+          <span class="value" id="winMoves">0</span>
+        </div>
+        <div class="modal-stat">
+          <span class="label">征服省份</span>
+          <span class="value" id="winProvinces">0/21</span>
+        </div>
+      </div>
+      <p class="modal-hint" id="winHint"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="winShareBtn">📤 分享战绩</button>
+        <button class="btn btn-secondary" id="winCloseBtn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 失败弹窗 -->
+  <div class="modal-overlay" id="loseModal" style="display:none">
+    <div class="modal">
+      <div class="modal-icon">😢</div>
+      <h2 class="modal-title">步数用完了</h2>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <span class="label">征服省份</span>
+          <span class="value" id="loseProvinces">0/21</span>
+        </div>
+      </div>
+      <p class="modal-hint">明天再来挑战新地图吧！</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="loseCloseBtn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 帮助弹窗 -->
+  <div class="modal-overlay" id="helpModal" style="display:none">
+    <div class="modal">
+      <div class="modal-icon">📖</div>
+      <h2 class="modal-title">游戏规则</h2>
+      <div class="help-content">
+        <p>🎨 点击下方颜色按钮，从<strong>左上角</strong>开始扩散</p>
+        <p>🏆 用<strong>最少步数</strong>将整张地图统一颜色</p>
+        <p>🗺️ 统一一个区域 = 征服一个省份</p>
+        <p>⭐ 步数越少，星级越高！</p>
+        <p>🔄 每天零点刷新全新地图</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="helpCloseBtn">开始征服！</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
